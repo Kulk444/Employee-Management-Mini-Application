@@ -1,0 +1,23 @@
+{
+  "name": "employee-management-app",
+  "version": "1.0.0",
+  "description": "Employee Management Mini Application - Full Stack CRUD App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "employee",
+    "management",
+    "crud",
+    "express"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0"
+  }
+}

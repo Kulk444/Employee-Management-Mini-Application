@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employee Management Application - View and manage employee records">
+    <title>Employee Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Bar -->
+    <header class="header">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Employee Management System
+        </h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Employee List Section -->
+            <section class="section table-section">
+                <div class="section-header">
+                    <div class="title-wrapper">
+                        <h2>Employee List</h2>
+                        <span class="badge" id="employeeCount">0 employees</span>
+                    </div>
+                    <div class="header-actions">
+                        <a href="add.html" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Employee
+                        </a>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="employeeTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.8;">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="19" y1="8" x2="19" y2="14"></line>
+                                <line x1="22" y1="11" x2="16" y2="11"></line>
+                            </svg>
+                        </div>
+                        <h3>No employees registered yet</h3>
+                        <p>Click "Add Employee" to add your first employee</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Employee Management System Copyright for <span class="highlight-name">Akanksha Kulkarni</span>
+        </p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Employee</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="editForm" novalidate>
+                <input type="hidden" id="editId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editName">Employee Name <span class="required">*</span></label>
+                        <input type="text" id="editName" placeholder="Enter full name">
+                        <span class="error-msg" id="editNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email <span class="required">*</span></label>
+                        <input type="email" id="editEmail" placeholder="example@company.com">
+                        <span class="error-msg" id="editEmailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editMobile">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" id="editMobile" placeholder="10-digit number" maxlength="10">
+                        <span class="error-msg" id="editMobileError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDepartment">Department <span class="required">*</span></label>
+                        <select id="editDepartment">
+                            <option value="">Select Department</option>
+                            <option value="IT">IT</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Design">Design</option>
+                        </select>
+                        <span class="error-msg" id="editDepartmentError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSalary">Salary (₹) <span class="required">*</span></label>
+                        <input type="number" id="editSalary" placeholder="Enter salary amount" min="1">
+                        <span class="error-msg" id="editSalaryError"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-warning">Update Employee</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Employee Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3>Employee Details</h3>
+                <button class="modal-close" onclick="closeViewModal()">&times;</button>
+            </div>
+            <div id="viewContent"></div>
+            <div class="form-actions" style="justify-content:flex-end;">
+                <button class="btn btn-secondary" onclick="closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Dialog -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal confirm-modal">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" onclick="closeConfirm()">&times;</button>
+            </div>
+            <p class="confirm-text">Are you sure you want to delete this employee? This action cannot be undone.</p>
+            <div class="form-actions">
+                <button class="btn btn-danger" id="confirmYesBtn">Delete</button>
+                <button class="btn btn-secondary" onclick="closeConfirm()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
